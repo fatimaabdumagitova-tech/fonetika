@@ -391,7 +391,7 @@ html,body{background:#fff}
   <div class="modal" id="memoM"><div class="card">
     <h2>📒 Памятка</h2>
     <div class="memo">
-      <div><b>Гласные звуки</b> — <span class="r">[а] [о] [у] [ы] [э] [и]</span>. Бывают ударные и безударные.</div>
+      <div><b>Гласные звуки</b> — <span class="r">[а] [о] [у] [ы] [э] [и]</span>. Бывают ударные и безударные. Буква <b>ё</b> всегда ударная. Над ё и в словах из одного слога ударение не ставим.</div>
       <div><b>Буквы е, ё, ю, я</b> дают <b>два звука</b>: в начале слова, после гласной, после ь и ъ. После согласного — один гласный звук, а согласный мягкий.</div>
       <div><b>Всегда твёрдые:</b> <span class="h">[ж] [ш] [ц]</span><br><b>Всегда мягкие:</b> <span class="s">[ч'] [щ'] [й']</span></div>
       <div><b>Мягкость</b> согласного показывают буквы <b>е, ё, ю, я, и</b> и <b>ь</b>, которые стоят после него.</div>
@@ -574,7 +574,7 @@ function drawTiles(){
   word.split("").forEach(function(c,i){var d=document.createElement("div");
     d.className="tile "+(PH.isV(c)?"v":PH.isSign(c)?"s":"c")+(small?" small":"");d.textContent=c;
     d.setAttribute("data-i",i);
-    if(i===stressIdx&&vowelIdx(word).length>1){var a=document.createElement("span");a.className="acc";a.title="Перетащи на другую гласную";
+    if(i===stressIdx&&vowelIdx(word).length>1&&word.indexOf("ё")<0){var a=document.createElement("span");a.className="acc";a.title="Перетащи на другую гласную";
       a.addEventListener("pointerdown",function(e){startAccDrag(e,false,dropTileAcc,".tile.v");});d.appendChild(a);}
     if(PH.isV(c))d.addEventListener("click",function(){if(word.indexOf("ё")>=0||vowelIdx(word).length<2)return;stressIdx=i;stressManual=true;tone([700]);drawTiles();});
     if(i<word.length-1)d.style.animation="none";
@@ -584,6 +584,7 @@ function drawTiles(){
   else if(!v.length)m.textContent="В слове должна быть хотя бы одна гласная.";
   else if(stressIdx<0&&v.length>1){m.textContent="Поставь ударение для проверки: перетащи чёрточку на ударную гласную или нажми на неё.";}
   else if(v.length===1){m.className="y";m.textContent="В слове одна гласная — один слог. Ударение в таком слове не ставим.";}
+  else if(word.indexOf("ё")>=0){m.className="y";m.textContent="В слове есть буква ё — она всегда ударная. Знак ударения над ё не ставим.";}
   else{m.className="y";m.textContent="Ударение отмечено на «"+word[stressIdx]+"» ("+(vowelIdx(word).indexOf(stressIdx)+1)+"-й слог). В разборе ударение нужно будет поставить самому.";}
   $("go").disabled=!(word&&v.length&&stressIdx>=0);
   $("accTok").classList.toggle("on",v.length>1&&word.indexOf("ё")<0&&stressIdx<0);
@@ -627,7 +628,7 @@ function startParse(){
   st={div:[],divDone:false,stress:-1,syl:null,cur:0,entry:[],soundsDone:A.rows.map(function(){return false;}),traits:A.rows.map(function(r){return r.sounds.map(function(){return [];});}),
       counts:{l:0,s:0},countsDone:false,phase:"stress",ci:0,si:0,mode:(st&&st.mode)||"ready",buf:"",disp:A.rows.map(function(r){return r.sounds.map(function(){return [];});})};
   hist=[];$("s1").classList.remove("on");$("s2").classList.add("on");$("title").textContent="Фонетический разбор";$("newW").classList.add("on");$("cnt").style.display="none";
-  render();setPhase(A.syl>1?"stress":"syl");speak(word);
+  A.mark=A.syl>1&&word.indexOf("ё")<0;render();setPhase(A.syl>1?(A.mark?"stress":"div"):"syl");speak(word);
 }
 function setPhase(p){st.phase=p;render();panel();}
 var cmark={l:[],s:[]};
@@ -654,7 +655,7 @@ function render(){
     wl+='<span class="wl'+(PH.isV(c)?" vv":"")+'" data-i="'+i+'">'+c+(st.stress===i?'<span class="acc"></span>':st.wrongStress===i?'<span class="acc" style="background:var(--red)"></span>':'')+'</span>';});
   wl+='</span>';
   var allSounds=st.soundsDone.every(Boolean);
-  var tr=symHTML([].concat.apply([],A.rows.map(function(r,i){return st.soundsDone[i]?r.sounds:[];})),A.syl>1)+(allSounds?'':'<span style="color:#C33;font-family:var(--font);font-size:30px">&nbsp;…&nbsp;</span>');
+  var tr=symHTML([].concat.apply([],A.rows.map(function(r,i){return st.soundsDone[i]?r.sounds:[];})),A.mark)+(allSounds?'':'<span style="color:#C33;font-family:var(--font);font-size:30px">&nbsp;…&nbsp;</span>');
   var sylTxt=st.syl!=null?' <span class="dash">—</span> <span class="hw syl">'+st.syl+' '+plural(st.syl)+'</span>':'';
   h+='<div class="row'+(st.phase==="stress"||st.phase==="syl"||st.phase==="div"?" cur":"")+'">'+wl+' <span class="dash">—</span> <span class="box'+(allSounds?" ok":"")+' hw" style="font-size:56px;min-width:120px">['+tr+']</span>'+sylTxt+'</div>';
   // letters column
@@ -662,7 +663,7 @@ function render(){
     var cur=(st.phase==="sound"||st.phase==="trait")&&st.ci===i;
     var done=st.soundsDone[i];
     var boxCls="box hw"+(cur&&st.phase==="sound"?" act":"")+(done?" ok":"");
-    var inner=done?(r.sounds.length?"["+symHTML(r.sounds,A.syl>1)+"]":"[ – ]"):(cur&&st.phase==="sound"?"["+(st.entry.length?st.entry.map(function(t){return '<span class="sym">'+(t==="none"?" – ":t)+'</span>';}).join(""):"&nbsp;&nbsp;&nbsp;")+"]":"[&nbsp;&nbsp;&nbsp;]");
+    var inner=done?(r.sounds.length?"["+symHTML(r.sounds,A.mark)+"]":"[ – ]"):(cur&&st.phase==="sound"?"["+(st.entry.length?st.entry.map(function(t){return '<span class="sym">'+(t==="none"?" – ":t)+'</span>';}).join(""):"&nbsp;&nbsp;&nbsp;")+"]":"[&nbsp;&nbsp;&nbsp;]");
     var line='<span class="hw lab" style="min-width:40px">'+r.letter+'</span><span class="dash">—</span><span class="'+boxCls+'" style="font-size:56px" data-box="'+i+'">'+inner+'</span>';
     if(done&&!r.sounds.length) line+='<span class="dash">—</span><span class="note">'+r.note+'</span>';
     var canClick=!done&&st.phase!=="stress"&&st.phase!=="syl"&&st.phase!=="count"&&st.phase!=="fin";
@@ -696,7 +697,7 @@ function traitText(ri,si,s){
   return s.kind==="v"?p[0]+", "+p[1]:p[0]+", "+p[1]+" "+p[2]+", "+p[3]+" "+p[4];
 }
 function stepsHTML(){
-  var all=[];if(A.syl>1)all.push(["stress","Ударение"]);all.push(["syl","Слоги"],["snd","Звуки"],["count","Буквы и звуки"]);
+  var all=[];if(A.mark)all.push(["stress","Ударение"]);all.push(["syl","Слоги"],["snd","Звуки"],["count","Буквы и звуки"]);
   var cur=st.phase==="sound"||st.phase==="trait"?"snd":st.phase==="div"?"syl":st.phase,idx=all.map(function(x){return x[0];}).indexOf(cur);
   return all.map(function(x,i){return '<span class="'+(i<idx||st.phase==="fin"?"ok":i===idx?"cur":"")+'">'+(i<idx||st.phase==="fin"?"✓ ":(i+1)+" ")+x[1]+'</span>';}).join("");
 }
@@ -855,7 +856,10 @@ function place(v,slotEl,chipEl,shown){
 function shakeSlot(){var a=document.querySelector(".slot.act");if(a){a.classList.add("bad");setTimeout(function(){a.classList.remove("bad");},400);}}
 function traitHint(s,k){
   if(k===0)return "Гласный звук можно тянуть и петь — воздух проходит свободно. Согласный встречает во рту преграду.";
-  if(s.kind==="v")return "Ударный — тот гласный, на который падает ударение. Посмотри, где ты поставил ударение.";
+  if(s.kind==="v"){
+    if(A.syl===1)return "В слове один слог — его гласный ударный. Знак ударения в таком слове не ставим.";
+    if(!A.mark)return A.rows[st.ci].letter==="ё"?"Буква ё всегда ударная.":"В слове есть буква ё — ударение падает на неё, остальные гласные безударные.";
+    return "Ударный — тот гласный, на который падает ударение. Посмотри, где ты поставил ударение.";}
   if(k===1)return "Закрой уши ладонями: звонкий звук произносится с голосом, глухой — только с шумом.";
   if(k===2)return "Звонкие непарные: [й'] [л] [м] [н] [р]. Глухие непарные: [х] [ц] [ч'] [щ']. Остальные — парные.";
   if(k===3)return "Посмотри, как ты записал звук: есть значок мягкости ' — значит, мягкий.";

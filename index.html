@@ -48,8 +48,6 @@ p{margin:0}
   display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #0006,inset 0 -6px 0 #0002;animation:pop .28s cubic-bezier(.3,1.6,.5,1) both}
 .tile.c{background:linear-gradient(#FFE14A,#F7B500)}
 .tile.v{background:linear-gradient(#5CF2C3,#21C79A);cursor:pointer}
-.tile.v.need{animation:need 1s ease-in-out infinite!important}
-@keyframes need{50%{transform:translateY(-8px);box-shadow:0 16px 0 #0006,inset 0 -6px 0 #0002,0 0 0 5px #FFE14A}}
 .tile.s{background:linear-gradient(#D9D6F5,#ABA6DA)}
 .tile.small{width:84px;height:96px;font-size:56px;border-radius:20px}
 .tile .acc{position:absolute;top:-30px;left:50%;width:14px;height:40px;background:var(--title);border-radius:7px;transform:translateX(-30%) rotate(32deg);box-shadow:0 0 12px #FFE14A}
@@ -194,12 +192,28 @@ p{margin:0}
 .gap.on::after{content:"";position:absolute;left:50%;top:2px;bottom:-6px;width:4px;border-radius:2px;background:var(--ink);transform:translateX(-50%) rotate(14deg)}
 .gap.bad::after{background:var(--red)}
 .hw .wl{vertical-align:bottom}
+#undoB{position:absolute;right:20px;top:10px;height:50px;padding:0 20px;border-radius:25px;background:#FFE14A;color:#3A2A00;font-size:21px;font-weight:800;box-shadow:0 4px 0 #B88A00;z-index:3}
+#undoB:disabled{opacity:.35;cursor:default}
+.tile .acc{cursor:grab;touch-action:none;width:16px;height:46px;top:-40px}
+.tile.v.drop{outline:5px solid #FFE14A;outline-offset:4px}
+#accTok{display:none;align-items:center;gap:14px;font-size:23px;font-weight:800;color:#FFE14A}
+#accTok.on{display:flex}
+.accMark{width:64px;height:64px;border-radius:18px;background:#FFE14A22;border:3px dashed #FFE14A;position:relative;cursor:grab;touch-action:none;flex:none}
+.accMark::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:44px;border-radius:7px;background:#FFE14A;transform:translate(-50%,-50%) rotate(32deg);box-shadow:0 0 12px #FFE14A}
+.accMark.ink{background:#fff;border-color:#9EB0E6;width:90px;height:76px}
+.accMark.ink::after{background:var(--ink);box-shadow:none;width:10px;height:50px}
+.accGhost{position:fixed;z-index:80;pointer-events:none;width:14px;height:44px;border-radius:7px;background:#FFE14A;box-shadow:0 0 14px #FFE14A;transform:translate(-50%,-80%) rotate(32deg)}
+.accGhost.ink{background:var(--ink);box-shadow:none;width:8px;height:40px}
+.wl.vv.drop{background:#FFE14A!important;border-radius:10px}
+.hint2{font-size:20px;font-weight:700;color:#C9C2FF}
 /* modal + finish */
 .modal{position:absolute;inset:0;background:#0B0640CC;display:none;align-items:center;justify-content:center;z-index:40}
 .modal.on{display:flex}
 .card{width:1240px;max-height:820px;overflow:auto;background:var(--paper);border-radius:30px;padding:26px 36px;color:#1B1460;box-shadow:0 10px 0 #0006}
 .card h2{margin:0 0 12px;font-size:36px;font-weight:900;color:#3B2BE0}
-.memo{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;font-size:22px;font-weight:600;line-height:1.35}
+.memo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 18px;font-size:19.5px;font-weight:600;line-height:1.32}
+#memoM .card{width:1500px;max-height:870px;padding:20px 30px}
+#memoM h2{margin:0 0 12px}
 .memo div{background:#F1F4FF;border-radius:16px;padding:12px 16px}
 .memo b{color:#3B2BE0}
 .memo .r{color:var(--red);font-weight:800} .memo .h{color:var(--hard);font-weight:800} .memo .s{color:var(--soft);font-weight:800}
@@ -209,6 +223,130 @@ p{margin:0}
 .conf{position:absolute;width:14px;height:22px;top:-30px;z-index:50;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.tile,.box.bad,.slot.bad,.slot.act,.conf{animation:none}}
+/* ===== white board theme + large print (readable from the back row) ===== */
+html,body{background:#fff}
+#stage{background:#fff!important}
+.stars,.star{display:none}
+#head{background:#F2F5FF;border:3px solid #C9D3F5;box-shadow:0 6px 0 #DDE3F7}
+#title{color:#2B1CC4;text-shadow:0 3px 0 #D6DCF6;font-size:48px}
+#memo{background:#fff;color:#2B1CC4;border:3px solid #C9D3F5}
+#cnt{background:#fff;border:3px solid #C9D3F5;color:#1B1460}
+#cnt b{color:#E8364F}
+#full{background:#fff;color:#2B1CC4;border:3px solid #C9D3F5}
+/* screen 1 */
+#tilesBox{background:#F2F5FF;border:3px solid #C9D3F5}
+#ph{color:#A6AEDB}
+#wmsg{color:#1B1460;font-size:30px}
+#wmsg.y{color:#12804A}
+.tile{width:136px;height:146px;font-size:96px;border-radius:28px}
+.tile.small{width:100px;height:112px;font-size:70px}
+.tile .acc{background:#2B1CC4!important;box-shadow:none!important}
+#accTok{color:#1B1460;font-size:26px}
+.accMark{background:#fff;border-color:#2B1CC4}
+.accMark::after{background:#2B1CC4;box-shadow:none}
+.accGhost{background:#2B1CC4;box-shadow:none}
+.key{border:3px solid #C9D3F5;font-size:44px}
+.key.v{border-color:#E9A3B2}
+#rule{background:#F2F5FF;border:3px solid #C9D3F5;color:#1B1460;font-size:23px}
+#redBox{background:#F2F5FF;border:3px solid #C9D3F5;color:#1B1460;font-size:21px}
+#redBox b{border:2px solid #C9D3F5}
+/* notebook: larger handwriting */
+#book{box-shadow:0 0 0 3px #C9D3F5,0 8px 0 #DDE3F7}
+#page{background-image:linear-gradient(transparent 83px,var(--line) 83px,var(--line) 85px)!important;background-size:100% 86px!important;background-position:0 20px!important}
+.row{height:86px}
+.hw{font-size:98px}
+.lab{font-size:84px}
+.box{height:74px;min-width:124px}
+.box.hw{font-size:78px!important}
+.syl{font-size:78px}
+.dash{font-size:38px}
+.comma{font-size:34px}
+.note{font-size:28px}
+.wl .acc{top:-16px;width:5px;height:28px}
+.sym .acc{top:-8px;width:4px;height:18px}
+.gap{height:84px}
+.slot{height:56px;min-width:100px;font-size:20px;padding:0 10px}
+.slot.ok{font-size:28px}
+.slot.hws{font-size:54px}
+.hwline{font-size:60px}
+.blank{font-size:68px;min-width:84px}
+#spk{width:62px;height:62px;font-size:30px}
+/* task panel */
+#panel{background:#F2F5FF;border:3px solid #C9D3F5}
+#task{color:#1B1460;font-size:32px}
+#task .q{color:#E8364F}
+#hint{color:#12804A;font-size:26px}
+#hint.bad{color:#C8243E}
+#steps span{background:#E3E8FB;color:#8A93C4;font-size:17px;height:32px}
+#steps span.cur{background:#FFE14A;color:#3A2A00}
+#steps span.ok{background:#27D07A;color:#0B3B22}
+#mode{border-color:#C9D3F5}
+#mode button{background:#E3E8FB;color:#5A64A8}
+#mode button.on{background:#FFE14A;color:#3A2A00}
+.hint2{color:#5A64A8;font-size:24px}
+.cgrp b{color:#1B1460;font-size:26px}
+.nb,.cn,.tk{border:3px solid #C9D3F5}
+.tk.v,.tk.bs,.tk.ok{border-color:transparent}
+.rk{font-size:54px;height:72px;border:3px solid #fff}
+/* dialogs */
+#fin .card{background:#fff;border:4px solid #C9D3F5}
+#fin h2{color:#2B1CC4;text-shadow:none}
+#finCard{box-shadow:0 0 0 3px #C9D3F5}
+/* ===== end of white theme ===== */
+/* ===== extra large & bold ===== */
+.hw,.lab,.hwline,.blank,.slot.hws,.rk,.sb,.syl{-webkit-text-stroke:2px currentColor;paint-order:stroke fill}
+.hwline,.slot.hws{-webkit-text-stroke:1.6px currentColor}
+#page{background-image:linear-gradient(transparent 99px,var(--line) 99px,var(--line) 101px)!important;background-size:100% 102px!important;background-position:0 16px!important}
+.row{height:102px}
+.hw{font-size:118px}
+.lab{font-size:100px}
+.box{height:88px;min-width:140px}
+.box.hw{font-size:92px!important}
+.syl{font-size:92px}
+.dash{font-size:46px;font-weight:900}
+.comma{font-size:40px;font-weight:900}
+.hwline{font-size:70px}
+.blank{font-size:80px;min-width:96px}
+.slot{height:62px;font-size:22px;font-weight:900}
+.slot.hws{font-size:62px}
+.wl .acc{top:-20px;width:7px;height:34px}
+.sym .acc{top:-10px;width:5px;height:22px}
+.gap{height:100px}
+.gap.on::after{width:6px}
+#task{font-size:36px;font-weight:900}
+#hint{font-size:30px;font-weight:800}
+.rk{font-size:62px;height:78px}
+.sb{font-size:40px}
+#title{font-size:52px}
+#wmsg{font-size:32px;font-weight:800}
+.tile{font-size:104px;width:146px;height:156px}
+/* counting board */
+#cview{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:22px;padding:20px 40px 20px 120px;background:var(--paper);z-index:2}
+#cview.on{display:flex}
+.crow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.crow>b{width:170px;font-size:38px;font-weight:900;color:#1B1460;flex:none}
+.cbox{position:relative;min-width:92px;height:104px;padding:0 10px;border:4px solid #C9D3F5;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:"Propisi",cursive;font-size:84px;line-height:1;color:var(--ink);-webkit-text-stroke:2px currentColor;cursor:pointer;user-select:none}
+.cbox.snd{border-color:#BFE3CF}
+.cbox.on{background:#FFE14A;border-color:#E0B400}
+.cbox i{position:absolute;top:-16px;right:-12px;width:38px;height:38px;border-radius:50%;background:#E8364F;color:#fff;font:900 22px/38px var(--font);font-style:normal;text-align:center;-webkit-text-stroke:0;display:none}
+.cbox.on i{display:block}
+.cbox.nos{border-style:dashed;color:#9AA5D6;font-size:60px}
+.crow.small .cbox{min-width:70px;height:88px;font-size:66px}
+.cline{font-family:"Propisi",cursive;font-size:76px;color:var(--ink);-webkit-text-stroke:2px currentColor;line-height:1}
+/* bigger keyboards */
+#s2.snd #book{height:372px}
+#s2.snd #panel{top:384px}
+.sb{height:70px;min-width:58px;padding:0 8px;font-size:56px}
+.sb.ctl{font-size:22px;height:70px}
+.pair{border-radius:18px}
+.tk{height:56px;width:88px;font-size:36px;font-weight:900}
+.tk.w{font-size:26px}
+.cn{width:66px;height:60px;border-radius:30px;font-size:34px}
+.cgrp b{font-size:28px;width:270px;white-space:nowrap}
+.sb.ctl{-webkit-text-stroke:0;font-size:22px}
+.key{font-size:50px;font-weight:900}
+/* ===== end ===== */
 </style>
 </head>
 <body>
@@ -230,6 +368,7 @@ p{margin:0}
     <div id="tilesBox">
       <div id="tiles"><span id="ph">а б в …</span></div>
       <p id="wmsg">Напиши слово на клавиатуре</p>
+      <div id="accTok"><span class="accMark" id="accSrc" aria-label="Знак ударения"></span><span>Перетащи чёрточку на ударную гласную</span></div>
     </div>
     <div id="kb"></div>
     <div id="w1foot">
@@ -241,7 +380,7 @@ p{margin:0}
 
   <!-- screen 2: phonetic analysis -->
   <div class="scr" id="s2">
-    <div id="book"><button id="spk" aria-label="Произнести слово">🔊</button><div id="page"><div id="rows"></div></div></div>
+    <div id="book"><button id="spk" aria-label="Произнести слово">🔊</button><button id="undoB" disabled>↶ Исправить</button><div id="page"><div id="rows"></div></div><div id="cview"></div></div>
     <div id="panel">
       <div id="task"></div>
       <div class="hrow"><p id="hint" role="status"></p><div id="steps"></div></div>
@@ -258,8 +397,12 @@ p{margin:0}
       <div><b>Мягкость</b> согласного показывают буквы <b>е, ё, ю, я, и</b> и <b>ь</b>, которые стоят после него.</div>
       <div><b>Звонкие непарные:</b> [й'] [л] [м] [н] [р]<br><b>Глухие непарные:</b> [х] [ц] [ч'] [щ']<br>Остальные согласные — парные по звонкости-глухости.</div>
       <div><b>Твёрдые непарные:</b> [ж] [ш] [ц]<br><b>Мягкие непарные:</b> [ч'] [щ'] [й']<br>Остальные согласные — парные по твёрдости-мягкости.</div>
-      <div><b>На конце слова</b> и перед глухим согласным звонкий согласный звучит глухо: дуб — [дуп].</div>
-      <div><b>Буквы ь и ъ</b> звука не обозначают. После ж, ш, ц буква и звучит как [ы].</div>
+      <div><b>На конце слова</b> и перед глухим согласным звонкий звучит глухо: дуб — [дуп]. Перед звонким глухой звучит звонко: сделать — [зд'элат'].</div>
+      <div><b>Буквы ь и ъ</b> звука не обозначают. После ж, ш, ц буква и звучит как [ы]. После ь буквы и, о дают два звука: бульон — [бул'й'он].</div>
+      <div><b>Двойные согласные</b> дают один звук, между гласными — долгий: касса — [кас:а] (5 букв, 4 звука).</div>
+      <div><b>Непроизносимые согласные</b> не дают звука: солнце — [сонцэ], праздник — [празн'ик], честный — [ч'эсный'], сердце — [с'эрцэ].</div>
+      <div><b>Особые сочетания:</b> что — [што], считать — [щ'итат'], учится — [уч'иц:а], мягкий — [м'ахк'ий'], кого — [каво].</div>
+      <div><b>Безударные гласные:</b> о — [а], е и я — [и]; после ж, ш, ц е — [ы]: жена — [жына]. На конце слова я — [а], е — [э]: Женя — [жэн'а], море — [мор'э].</div>
     </div>
     <button class="close" data-close>Понятно</button>
   </div></div>
@@ -284,44 +427,93 @@ var PH=(function(){
 var VOW="аеёиоуыэюя", IOT={"е":"э","ё":"о","ю":"у","я":"а"};
 var DEV={"б":"п","в":"ф","г":"к","д":"т","ж":"ш","з":"с"}, VOI={"п":"б","ф":"в","к":"г","т":"д","ш":"ж","с":"з"};
 var VOICELESS="пфктшсхцчщ", PAIRED_V="бпвфгкдтжшзс", UNPAIRED_S="жшцчщй", ALWAYS_SOFT="чщй", ALWAYS_HARD="жшц";
-function isV(c){return VOW.indexOf(c)>=0;}
+function isV(c){return !!c&&c.length===1&&VOW.indexOf(c)>=0;}
 function isSign(c){return c==="ь"||c==="ъ";}
 function isC(c){return c&&!isV(c)&&!isSign(c)&&/[а-яё]/.test(c);}
-function consChar(c,soft){
-  return {kind:"c",ch:c,soft:soft,t:c+(soft?"'":""),
+function consChar(c,soft,long){
+  return {kind:"c",ch:c,soft:soft,long:!!long,t:c+(soft?"'":"")+(long?":":""),
     voiced:VOICELESS.indexOf(c)<0, pairedV:PAIRED_V.indexOf(c)>=0, pairedS:UNPAIRED_S.indexOf(c)<0};
 }
 function vowChar(c,stressed){return {kind:"v",ch:c,t:c,stressed:stressed};}
 /* word: строка строчных букв; stress: индекс ударной буквы; reduce: учитывать безударные (о→а, е/я→и) */
+var SH_WORDS=["что","чтобы","ничто","нечто","конечно","скучно","нарочно"];
+var OGO_EXC=["ого","лего","много","немного","намного","ненамного","строго","нестрого","дорого","недорого","убого","полого","отлого"];
+var SILENT=[["стн",1],["здн",1],["лнц",0],["стл",1],["рдц",1],["вств",0],["ндск",1],["нтск",1]];
+var SILENT_EXC=/^(бездн|костляв|постл)/;
 function analyze(word,stress,reduce){
-  var L=word.split(""), n=L.length, cons=new Array(n);
+  var L=word.split(""), n=L.length, cons=new Array(n), sil=new Array(n), fix=new Array(n), i, j, c;
+  // 0. особые случаи: звук не совпадает с буквой
+  function mute(k,why,note,hint,ok){if(k>=0&&k<n&&!sil[k])sil[k]={why:why,note:note,hint:hint,ok:ok};}
+  // что, чтобы, конечно: ч → [ш]
+  if(SH_WORDS.indexOf(word)>=0)for(i=0;i<n-1;i++)if(L[i]==="ч"&&(L[i+1]==="т"||L[i+1]==="н"))
+    fix[i]={ch:"ш",soft:false,hint:"В слове «"+word+"» буква «ч» произносится как [ш]."};
+  // -ого, -его: г → [в]
+  var g=-1; if(/^сегодня/.test(word))g=2; else if(/(ого|его)$/.test(word)&&OGO_EXC.indexOf(word)<0)g=n-2;
+  if(g>=0&&L[g]==="г")fix[g]={ch:"в",soft:false,hint:"В окончаниях «-ого», «-его» (и в слове «сегодня») буква «г» произносится как [в]."};
+  // -тся, -ться: т + с → один долгий [ц:]
+  var ts=word.match(/ть?ся$/);
+  if(ts&&n>3){var t=n-ts[0].length;fix[t]={ch:"ц",soft:false,long:true,hint:"В конце «-тся» и «-ться» слышится один долгий звук [ц:]."};
+    mute(n-2,"merge","вместе с «т» — звук [ц:]","В «-тся» и «-ться» буквы «т» и «с» дают один звук [ц:] — его пишем у буквы «т». У буквы «с» нажми «нет звука».","В «-тся» и «-ться» буквы «т» и «с» дают один звук [ц:].");}
+  // сч, зч, жч → один звук [щ']
+  for(i=0;i<n-1;i++)if("сзж".indexOf(L[i])>=0&&L[i+1]==="ч"&&!fix[i]){
+    fix[i]={ch:"щ",soft:true,hint:"Буквы «"+L[i]+"ч» вместе произносятся как один звук [щ']."};
+    if(L[i-1]===L[i])mute(i-1,"merge","вместе с «"+L[i]+"ч» — звук [щ']","Буквы «"+L[i]+L[i]+"ч» дают один звук [щ'] — его пишем у второй буквы «"+L[i]+"». Здесь нажми «нет звука».","Буквы «"+L[i]+L[i]+"ч» дают один звук [щ'].");
+    mute(i+1,"merge","вместе с «"+L[i]+"» — звук [щ']","Буквы «"+L[i]+"ч» дают один звук [щ'] — его пишем у буквы «"+L[i]+"». У буквы «ч» нажми «нет звука».","Буквы «"+L[i]+"ч» дают один звук [щ'].");}
+  // гк, гч: г → [х]
+  for(i=0;i<n-1;i++)if(L[i]==="г"&&(L[i+1]==="к"||L[i+1]==="ч")&&!fix[i])
+    fix[i]={ch:"х",soft:false,hint:"Перед «к» и «ч» буква «г» произносится как [х]: мягкий — [м'ахк'ий']."};
+  // непроизносимые согласные
+  if(!SILENT_EXC.test(word))SILENT.forEach(function(p){var k=word.indexOf(p[0]);while(k>=0){var m=k+p[1];
+    mute(m,"silent","не произносится","Произнеси слово: буква «"+L[m]+"» здесь не произносится (непроизносимый согласный). Нажми «нет звука».","Буква «"+L[m]+"» здесь не произносится.");
+    k=word.indexOf(p[0],k+1);}});
+  // двойные согласные: один звук; перед гласной — долгий [с:]
+  for(i=0;i<n-1;i++){c=L[i];
+    if(isC(c)&&L[i+1]===c&&!sil[i]&&!sil[i+1]&&!fix[i]&&!fix[i+1]){
+      var lg=isV(L[i+2]||"");
+      mute(i+1,"double","вместе с «"+c+"» — один звук",
+        "Две буквы «"+c+c+"» дают один "+(lg?"долгий ":"")+"звук — его пишем у первой буквы. У второй нажми «нет звука».",
+        "Две буквы «"+c+c+"» дают один "+(lg?"долгий звук.":"звук."));
+      fix[i]={dbl:true,dch:c,long:lg,hint:"Две буквы «"+c+c+"» дают один "+(lg?"долгий звук: запиши его со знаком долготы [:]":"звук")+"."};
+      i++;}}
+  function nextPron(k){k++;while(k<n&&sil[k])k++;return k;}
   // 1. мягкость
-  for(var i=0;i<n;i++){var c=L[i]; if(!isC(c))continue;
-    var soft; if(ALWAYS_SOFT.indexOf(c)>=0)soft=true; else if(ALWAYS_HARD.indexOf(c)>=0)soft=false;
-    else{var nx=L[i+1]; soft=!!nx&&("еёюяиь".indexOf(nx)>=0);}
+  for(i=0;i<n;i++){c=L[i]; if(!isC(c)||sil[i])continue;
+    var f=fix[i],soft;
+    if(f&&f.ch){cons[i]={ch:f.ch,soft:f.soft,fixed:true};continue;}
+    if(ALWAYS_SOFT.indexOf(c)>=0)soft=true; else if(ALWAYS_HARD.indexOf(c)>=0)soft=false;
+    else{var nx=L[nextPron(i)]; soft=!!nx&&("еёюяиь".indexOf(nx)>=0);}
     cons[i]={ch:c,soft:soft};}
-  // 2. оглушение / озвончение справа налево
-  for(i=n-1;i>=0;i--){if(!cons[i])continue; var j=i+1; while(j<n&&isSign(L[j]))j++;
+  // 2. оглушение / озвончение справа налево (непроизносимые пропускаем)
+  for(i=n-1;i>=0;i--){if(!cons[i]||cons[i].fixed)continue; j=i+1; while(j<n&&(isSign(L[j])||sil[j]))j++;
     var cur=cons[i].ch;
     if(j>=n){ if(DEV[cur]) cons[i].ch=DEV[cur]; continue; }
     if(!cons[j]) continue;                      // дальше гласная
-    var nx=cons[j].ch, nxVoiceless=VOICELESS.indexOf(nx)>=0;
+    var nc=cons[j].ch, nxVoiceless=VOICELESS.indexOf(nc)>=0;
     if(nxVoiceless&&DEV[cur]) cons[i].ch=DEV[cur];
-    else if(!nxVoiceless&&"бгджз".indexOf(nx)>=0&&VOI[cur]) cons[i].ch=VOI[cur];
+    else if(!nxVoiceless&&"бгджз".indexOf(nc)>=0&&VOI[cur]) cons[i].ch=VOI[cur];
   }
   // 3. звуки по буквам
   var rows=[];
-  for(i=0;i<n;i++){var c=L[i],pr=L[i-1],row={letter:c,sounds:[],note:""};
-    if(isSign(c)){row.note=c==="ь"?"не обозначает звука":"не обозначает звука"; rows.push(row); continue;}
-    if(cons[i]){row.sounds.push(consChar(cons[i].ch,cons[i].soft)); row.changed=cons[i].ch!==c?(DEV[c]===cons[i].ch?"dev":"voi"):""; rows.push(row); continue;}
-    var st=i===stress, iot=false, base=c;
+  for(i=0;i<n;i++){c=L[i];var pr=L[i-1],row={letter:c,sounds:[],note:""};
+    if(isSign(c)){row.note="не обозначает звука";row.why="sign";rows.push(row);continue;}
+    if(sil[i]){row.note=sil[i].note;row.why=sil[i].why;row.hint=sil[i].hint;row.ok=sil[i].ok;rows.push(row);continue;}
+    if(cons[i]){var fx=fix[i]||{};
+      row.sounds.push(consChar(cons[i].ch,cons[i].soft,!!fx.long));
+      row.changed=fx.ch?"fix":cons[i].ch!==c?(DEV[c]===cons[i].ch?"dev":"voi"):"";
+      if(fx.hint)row.hint=fx.hint; row.long=!!fx.long; row.dbl=!!fx.dbl; rows.push(row); continue;}
+    var st=i===stress, iot=false, base=c, last=i===n-1, hint="";
     if(IOT[c]){base=IOT[c]; iot=(i===0||isV(pr)||isSign(pr));}
-    else if(c==="и"&&isSign(pr)){iot=true;}
+    else if((c==="и"||c==="о")&&pr==="ь"){iot=true;}
     if(c==="и"&&"жшц".indexOf(pr)>=0) base="ы";
     var red=false;
-    if(!st&&reduce){ if(c==="о"){base="а";red=true;} else if(c==="е"||c==="я"){base="и";red=true;} }
+    if(!st&&reduce){
+      if(c==="о"){base="а";red=true;}
+      else if(c==="е"&&"жшц".indexOf(pr)>=0&&!last){base="ы";red=true;hint="После ж, ш, ц безударная буква «е» звучит как [ы]: жена — [жына].";}
+      else if((c==="е"||c==="я")&&!last){base="и";red=true;}
+      else if((c==="е"||c==="я")&&last){hint="На конце слова безударная «"+c+"» звучит как ["+base+"]: "+(c==="я"?"Женя — [жэн'а].":"море — [мор'э].");}
+    }
     if(iot) row.sounds.push(consChar("й",true));
-    row.sounds.push(vowChar(base,st)); row.iot=iot; row.reduced=red; row.zhi=(c==="и"&&base==="ы");
+    row.sounds.push(vowChar(base,st)); row.iot=iot; row.reduced=red; row.zhi=(c==="и"&&base==="ы"); if(hint)row.hint=hint;
     rows.push(row);}
   var nS=0; rows.forEach(function(r){nS+=r.sounds.length;});
   var syl=L.filter(isV).length;
@@ -342,7 +534,10 @@ return {analyze:analyze,traits:traits,slotOptions:slotOptions,isV:isV,isSign:isS
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
-var sound=true, word="", stressIdx=-1, manual=false, reduce=true, A=null, st=null, doneCount=0;
+var sound=true, word="", stressIdx=-1, reduce=true, A=null, st=null, doneCount=0, hist=[];
+function snap(){if(st)hist.push(JSON.stringify(st));if(hist.length>200)hist.shift();}
+function undo(){if(!hist.length||!st||st.phase==="fin")return;var mode=st.mode;st=JSON.parse(hist.pop());st.mode=mode;st.entry=[];st.buf="";st.badGap=null;
+  tone([500,400]);render();panel();say("Шаг отменён — можно исправить.");}
 try{doneCount=+localStorage.getItem("fon_done")||0;}catch(e){}
 
 /* ---------- sounds ---------- */
@@ -362,13 +557,14 @@ ROWS.forEach(function(r,ri){var d=document.createElement("div");d.className="kro
     var c=document.createElement("button");c.className="key clr";c.textContent="🗑 Стереть слово";c.addEventListener("click",function(){typeK("clear");});d.appendChild(c);}
   $("kb").appendChild(d);});
 function vowelIdx(w){var r=[];for(var i=0;i<w.length;i++)if(PH.isV(w[i]))r.push(i);return r;}
+var stressManual=false;
 function autoStress(){var v=vowelIdx(word);var yo=word.indexOf("ё");
-  /* ударение, поставленное учителем вручную, сохраняется; автоматически — только для «ё» и слов с одной гласной */
-  if(manual&&stressIdx>=0&&word[stressIdx]&&PH.isV(word[stressIdx]))return;
-  manual=false;
-  if(yo>=0)stressIdx=yo; else if(v.length===1)stressIdx=v[0]; else stressIdx=-1;}
+  if(yo>=0){stressIdx=yo;return;}
+  if(v.length===1){stressIdx=v[0];stressManual=false;return;}
+  if(stressManual&&stressIdx>=0&&word[stressIdx]&&PH.isV(word[stressIdx]))return;
+  stressIdx=-1;stressManual=false;}
 function typeK(k){
-  if(k==="clear"){word="";stressIdx=-1;manual=false;} else if(k==="back")word=word.slice(0,-1); else if(word.length<14)word+=k; else return;
+  if(k==="clear"){word="";stressIdx=-1;stressManual=false;} else if(k==="back")word=word.slice(0,-1); else if(word.length<14)word+=k; else return;
   if(stressIdx>=word.length)stressIdx=-1; autoStress(); tone([520]); drawTiles();
 }
 function drawTiles(){
@@ -377,35 +573,76 @@ function drawTiles(){
   var small=word.length>9;
   word.split("").forEach(function(c,i){var d=document.createElement("div");
     d.className="tile "+(PH.isV(c)?"v":PH.isSign(c)?"s":"c")+(small?" small":"");d.textContent=c;
-    if(i===stressIdx&&(vowelIdx(word).length>1||manual)){var a=document.createElement("span");a.className="acc";d.appendChild(a);}
-    if(PH.isV(c)){if(stressIdx<0)d.className+=" need";d.addEventListener("click",function(){var one=vowelIdx(word).length===1;stressIdx=i;manual=one?!manual:true;tone([700]);drawTiles();});}
+    d.setAttribute("data-i",i);
+    if(i===stressIdx&&vowelIdx(word).length>1){var a=document.createElement("span");a.className="acc";a.title="Перетащи на другую гласную";
+      a.addEventListener("pointerdown",function(e){startAccDrag(e,false,dropTileAcc,".tile.v");});d.appendChild(a);}
+    if(PH.isV(c))d.addEventListener("click",function(){if(word.indexOf("ё")>=0||vowelIdx(word).length<2)return;stressIdx=i;stressManual=true;tone([700]);drawTiles();});
     if(i<word.length-1)d.style.animation="none";
     t.appendChild(d);});
   var v=vowelIdx(word),m=$("wmsg");m.className="";
   if(!word)m.textContent="Напиши слово на клавиатуре";
   else if(!v.length)m.textContent="В слове должна быть хотя бы одна гласная.";
-  else if(stressIdx<0){m.textContent="Поставь ударение: нажми на ударную гласную (зелёную плитку) — над ней появится чёрточка.";}
-  else if(v.length===1){m.className="y";m.textContent=manual?"Ударение на «"+word[stressIdx]+"» поставлено. Нажми на гласную ещё раз, чтобы убрать чёрточку.":"В слове одна гласная — ударение обычно не ставят. Хочешь поставить — нажми на гласную.";}
-  else{m.className="y";m.textContent="Ударение на «"+word[stressIdx]+"». Не там? Нажми на другую гласную — чёрточка переедет. В разборе ученик ставит ударение сам.";}
+  else if(stressIdx<0&&v.length>1){m.textContent="Поставь ударение для проверки: перетащи чёрточку на ударную гласную или нажми на неё.";}
+  else if(v.length===1){m.className="y";m.textContent="В слове одна гласная — один слог. Ударение в таком слове не ставим.";}
+  else{m.className="y";m.textContent="Ударение отмечено на «"+word[stressIdx]+"» ("+(vowelIdx(word).indexOf(stressIdx)+1)+"-й слог). В разборе ударение нужно будет поставить самому.";}
   $("go").disabled=!(word&&v.length&&stressIdx>=0);
+  $("accTok").classList.toggle("on",v.length>1&&word.indexOf("ё")<0&&stressIdx<0);
+  if(v.length>1&&stressIdx>=0&&word.indexOf("ё")<0)m.textContent+=" Чёрточку можно перетащить.";
 }
+function dropTileAcc(t){
+  if(!t){drawTiles();return;}
+  var i=+t.getAttribute("data-i");if(word.indexOf("ё")>=0||vowelIdx(word).length<2)return;
+  stressIdx=i;stressManual=true;tone([700]);drawTiles();
+}
+/* stress mark: drag it with a finger or the mouse and drop it above a vowel */
+var accDrag=null;
+function startAccDrag(e,ink,onDrop,selector){
+  e.preventDefault();e.stopPropagation();
+  var g=document.createElement("div");g.className="accGhost"+(ink?" ink":"");document.body.appendChild(g);
+  accDrag={g:g,onDrop:onDrop,sel:selector,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+  moveAcc(e);
+}
+function accTarget(x,y,sel){var el=document.elementFromPoint(x,y);return el&&el.closest?el.closest(sel):null;}
+function moveAcc(e){if(!accDrag||e.pointerId!==accDrag.id)return;accDrag.g.style.left=e.clientX+"px";accDrag.g.style.top=e.clientY+"px";
+  if(Math.abs(e.clientX-accDrag.x)+Math.abs(e.clientY-accDrag.y)>6)accDrag.moved=true;
+  Array.prototype.forEach.call(document.querySelectorAll(".drop"),function(x){if(x.matches(accDrag.sel))x.classList.remove("drop");});
+  var t=accTarget(e.clientX,e.clientY+30,accDrag.sel)||accTarget(e.clientX,e.clientY,accDrag.sel);if(t)t.classList.add("drop");}
+window.addEventListener("pointermove",moveAcc);
+window.addEventListener("pointerup",function(e){if(!accDrag||e.pointerId!==accDrag.id)return;var d=accDrag;accDrag=null;d.g.remove();
+  Array.prototype.forEach.call(document.querySelectorAll(".drop"),function(x){if(x.matches(d.sel))x.classList.remove("drop");});
+  var t=accTarget(e.clientX,e.clientY+30,d.sel)||accTarget(e.clientX,e.clientY,d.sel);d.onDrop(t,d.moved);});
+window.addEventListener("pointercancel",function(){if(accDrag){accDrag.g.remove();accDrag=null;}});
 function setRed(v){reduce=v;$("redBox").setAttribute("aria-checked",v);$("redBox").querySelector("b").textContent=v?"✓":"";}
 $("redBox").addEventListener("click",function(){setRed(!reduce);});
 $("redBox").addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();setRed(!reduce);}});
 $("go").addEventListener("click",startParse);
+$("accSrc").addEventListener("pointerdown",function(e){startAccDrag(e,false,dropTileAcc,".tile.v");});
 
 /* ---------- screen 2: analysis state ---------- */
 function dec(n,a,b,c){var x=n%10,y=n%100;return (x===1&&y!==11)?a:(x>=2&&x<=4&&(y<12||y>14))?b:c;}
 var toastT=null;function toast(t){var e=$("toast");e.textContent=t||"Верно!";e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("on");},850);}
 function plural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?"слог":(a>=2&&a<=4&&(b<12||b>14))?"слога":"слогов";}
 function startParse(){
-  A=PH.analyze(word,stressIdx,reduce);A.mark=A.syl>1||manual;
+  A=PH.analyze(word,stressIdx,reduce);
   st={div:[],divDone:false,stress:-1,syl:null,cur:0,entry:[],soundsDone:A.rows.map(function(){return false;}),traits:A.rows.map(function(r){return r.sounds.map(function(){return [];});}),
       counts:{l:0,s:0},countsDone:false,phase:"stress",ci:0,si:0,mode:(st&&st.mode)||"ready",buf:"",disp:A.rows.map(function(r){return r.sounds.map(function(){return [];});})};
-  $("s1").classList.remove("on");$("s2").classList.add("on");$("title").textContent="Фонетический разбор";$("newW").classList.add("on");$("cnt").style.display="none";
-  render();setPhase(A.mark?"stress":"syl");speak(word);
+  hist=[];$("s1").classList.remove("on");$("s2").classList.add("on");$("title").textContent="Фонетический разбор";$("newW").classList.add("on");$("cnt").style.display="none";
+  render();setPhase(A.syl>1?"stress":"syl");speak(word);
 }
 function setPhase(p){st.phase=p;render();panel();}
+var cmark={l:[],s:[]};
+function drawCount(){
+  var v=$("cview"),on=st&&st.phase==="count";v.classList.toggle("on",!!on);if(!on)return;
+  var L=A.letters,S=[];A.rows.forEach(function(r){r.sounds.forEach(function(x){S.push(x.t);});});
+  var sm=Math.max(L.length,S.length)>9?" small":"";
+  function box(k,i,t,cls){var n=cmark[k].indexOf(i);return '<span class="cbox'+cls+(n>=0?" on":"")+'" data-k="'+k+'" data-i="'+i+'">'+t+'<i>'+(n+1)+'</i></span>';}
+  var c=st.counts;
+  v.innerHTML='<div class="crow'+sm+'"><b>Буквы:</b>'+L.map(function(x,i){return box("l",i,x,"");}).join("")+'</div>'+
+    '<div class="crow'+sm+'"><b>Звуки:</b>'+S.map(function(x,i){return box("s",i,"["+x+"]"," snd");}).join("")+'</div>'+
+    '<div class="cline"><span class="blank act">'+(c.l||"")+'</span> букв, <span class="blank act">'+(c.s||"")+'</span> звуков</div>';
+  Array.prototype.forEach.call(v.querySelectorAll(".cbox"),function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-k"),i=+b.getAttribute("data-i"),a=cmark[k],p=a.indexOf(i);if(p>=0)a.splice(p,1);else a.push(i);tone([620]);drawCount();});});
+}
 /* ---------- notebook render ---------- */
 function symHTML(sounds,showAcc){return sounds.map(function(s){return '<span class="sym">'+s.t+(showAcc&&s.kind==="v"&&s.stressed?'<span class="acc"></span>':'')+'</span>';}).join("");}
 function render(){
@@ -414,10 +651,10 @@ function render(){
   var wl='<span class="wordL hw'+(st.phase==="stress"?" pick":"")+(st.phase==="div"?" dv":"")+'" id="wordL">';
   A.letters.forEach(function(c,i){
     if(i>0)wl+='<span class="gap'+(st.div.indexOf(i)>=0?" on":"")+(st.badGap===i?" bad":"")+'" data-p="'+i+'"></span>';
-    wl+='<span class="wl'+(PH.isV(c)?" vv":"")+'" data-i="'+i+'">'+c+(st.stress===i?'<span class="acc"></span>':'')+'</span>';});
+    wl+='<span class="wl'+(PH.isV(c)?" vv":"")+'" data-i="'+i+'">'+c+(st.stress===i?'<span class="acc"></span>':st.wrongStress===i?'<span class="acc" style="background:var(--red)"></span>':'')+'</span>';});
   wl+='</span>';
   var allSounds=st.soundsDone.every(Boolean);
-  var tr=symHTML([].concat.apply([],A.rows.map(function(r,i){return st.soundsDone[i]?r.sounds:[];})),A.mark)+(allSounds?'':'<span style="color:#C33;font-family:var(--font);font-size:30px">&nbsp;…&nbsp;</span>');
+  var tr=symHTML([].concat.apply([],A.rows.map(function(r,i){return st.soundsDone[i]?r.sounds:[];})),A.syl>1)+(allSounds?'':'<span style="color:#C33;font-family:var(--font);font-size:30px">&nbsp;…&nbsp;</span>');
   var sylTxt=st.syl!=null?' <span class="dash">—</span> <span class="hw syl">'+st.syl+' '+plural(st.syl)+'</span>':'';
   h+='<div class="row'+(st.phase==="stress"||st.phase==="syl"||st.phase==="div"?" cur":"")+'">'+wl+' <span class="dash">—</span> <span class="box'+(allSounds?" ok":"")+' hw" style="font-size:56px;min-width:120px">['+tr+']</span>'+sylTxt+'</div>';
   // letters column
@@ -425,7 +662,7 @@ function render(){
     var cur=(st.phase==="sound"||st.phase==="trait")&&st.ci===i;
     var done=st.soundsDone[i];
     var boxCls="box hw"+(cur&&st.phase==="sound"?" act":"")+(done?" ok":"");
-    var inner=done?(r.sounds.length?"["+symHTML(r.sounds,A.mark)+"]":"[ – ]"):(cur&&st.phase==="sound"?"["+(st.entry.length?st.entry.map(function(t){return '<span class="sym">'+(t==="none"?" – ":t)+'</span>';}).join(""):"&nbsp;&nbsp;&nbsp;")+"]":"[&nbsp;&nbsp;&nbsp;]");
+    var inner=done?(r.sounds.length?"["+symHTML(r.sounds,A.syl>1)+"]":"[ – ]"):(cur&&st.phase==="sound"?"["+(st.entry.length?st.entry.map(function(t){return '<span class="sym">'+(t==="none"?" – ":t)+'</span>';}).join(""):"&nbsp;&nbsp;&nbsp;")+"]":"[&nbsp;&nbsp;&nbsp;]");
     var line='<span class="hw lab" style="min-width:40px">'+r.letter+'</span><span class="dash">—</span><span class="'+boxCls+'" style="font-size:56px" data-box="'+i+'">'+inner+'</span>';
     if(done&&!r.sounds.length) line+='<span class="dash">—</span><span class="note">'+r.note+'</span>';
     var canClick=!done&&st.phase!=="stress"&&st.phase!=="syl"&&st.phase!=="count"&&st.phase!=="fin";
@@ -433,8 +670,10 @@ function render(){
       r.sounds.forEach(function(s,si){
         var pre=r.sounds.length>1?'<span class="hw lab">['+s.t+']</span><span class="dash">—</span>':'<span class="dash">—</span>';
         var sl=st.traits[i][si].length===PH.traits(s).length?'<span class="hwline">'+traitText(i,si,s)+'</span>':slotsHTML(i,si,s,cur&&st.phase==="trait"&&st.si===si);
-        if(si===0) line+=pre+sl;
-        else{ h+='<div class="row'+(cur?" cur":"")+'" data-row="'+i+'">'+line+'</div>'; line='<span class="hw lab" style="min-width:40px"></span><span style="min-width:110px"></span>'+pre+sl; }
+        if(r.sounds.length===1){ line+=pre+sl; return; }
+        // two sounds (е, ё, ю, я): the letter line stays short, each sound gets its own line below
+        h+='<div class="row'+(cur?" cur":"")+'" data-row="'+i+'">'+line+'</div>';
+        line='<span style="min-width:150px;flex:none"></span>'+pre+sl;
       });
     }
     h+='<div class="row'+(cur?" cur":"")+(canClick?" click":"")+'" data-row="'+i+'">'+line+'</div>';
@@ -445,7 +684,7 @@ function render(){
       (cd?A.nLetters+' '+dec(A.nLetters,"буква","буквы","букв")+', '+A.nSounds+' '+dec(A.nSounds,"звук","звука","звуков")
          :'<span class="blank act">'+(c.l||"")+'</span> букв, <span class="blank act">'+(c.s||"")+'</span> звуков')+'</span></div>';
   }
-  R.innerHTML=h;
+  R.innerHTML=h;$("s2").classList.toggle("snd",st.phase==="sound");if(st.phase!=="count")cmark={l:[],s:[]};drawCount();var ub=$("undoB");if(ub)ub.disabled=!hist.length||st.phase==="fin";
   if(st.phase==="div")Array.prototype.forEach.call(R.querySelectorAll(".gap"),function(el){el.addEventListener("click",function(){toggleGap(+el.getAttribute("data-p"));});});
   if(st.phase==="stress")Array.prototype.forEach.call(R.querySelectorAll(".wl.vv"),function(el){el.addEventListener("click",function(){pickStress(+el.getAttribute("data-i"));});});
   Array.prototype.forEach.call(R.querySelectorAll(".row.click"),function(el){el.addEventListener("click",function(){var i=+el.getAttribute("data-row");if(!st.soundsDone[i]){st.ci=i;st.entry=[];setPhase("sound");}});});
@@ -457,7 +696,7 @@ function traitText(ri,si,s){
   return s.kind==="v"?p[0]+", "+p[1]:p[0]+", "+p[1]+" "+p[2]+", "+p[3]+" "+p[4];
 }
 function stepsHTML(){
-  var all=[];if(A.mark)all.push(["stress","Ударение"]);all.push(["syl","Слоги"],["snd","Звуки"],["count","Буквы и звуки"]);
+  var all=[];if(A.syl>1)all.push(["stress","Ударение"]);all.push(["syl","Слоги"],["snd","Звуки"],["count","Буквы и звуки"]);
   var cur=st.phase==="sound"||st.phase==="trait"?"snd":st.phase==="div"?"syl":st.phase,idx=all.map(function(x){return x[0];}).indexOf(cur);
   return all.map(function(x,i){return '<span class="'+(i<idx||st.phase==="fin"?"ok":i===idx?"cur":"")+'">'+(i<idx||st.phase==="fin"?"✓ ":(i+1)+" ")+x[1]+'</span>';}).join("");
 }
@@ -477,7 +716,12 @@ function slotsHTML(ri,si,s,active){
 function say(t,cls){var h=$("hint");h.className=cls||"";h.textContent=t||"";}
 function panel(){
   var T=$("task"),C=$("ctl");C.innerHTML="";C.className="";C.removeAttribute("style");say("");$("steps").innerHTML=stepsHTML();
-  if(st.phase==="stress"){T.innerHTML='<span class="t">Поставь <span class="q">ударение</span>: произнеси слово и нажми на ударную гласную в тетради</span>';return;}
+  if(st.phase==="stress"){
+    var mk=document.createElement("span");mk.className="accMark ink";mk.setAttribute("aria-label","Знак ударения");
+    mk.addEventListener("pointerdown",function(e){startAccDrag(e,true,function(t){if(t)pickStress(+t.getAttribute("data-i"));},".wl.vv");});
+    C.style.alignItems="center";C.appendChild(mk);
+    var tx=document.createElement("span");tx.className="hint2";tx.textContent="Перетащи чёрточку на ударную гласную в слове — или просто нажми на гласную. Ошибёшься — перетащи ещё раз.";C.appendChild(tx);
+    T.innerHTML='<span class="t">Поставь <span class="q">ударение</span>: произнеси слово и перетащи чёрточку на ударную гласную</span>';return;}
   if(st.phase==="div"){T.innerHTML='<span class="t">Раздели слово <span class="q">на слоги</span>: нажми между буквами — появится черта</span>';
     var cl=document.createElement("button");cl.className="nb wide";cl.textContent="↺ Стереть черты";cl.addEventListener("click",function(){st.div=[];st.badGap=null;render();});C.appendChild(cl);
     var ck=document.createElement("button");ck.className="check";ck.textContent="✓ Проверить";ck.addEventListener("click",checkDiv);C.appendChild(ck);
@@ -492,12 +736,13 @@ function panel(){
       '<span id="mode"><button data-m="ready" class="'+(st.mode==="ready"?"on":"")+'">✨ Готовые</button><button data-m="kb" class="'+(st.mode==="kb"?"on":"")+'">⌨ Буквы</button><button data-m="hand" class="'+(st.mode==="hand"?"on":"")+'">✋ Ручкой</button></span>';
     Array.prototype.forEach.call(T.querySelectorAll("#mode button"),function(b){b.addEventListener("click",function(){st.mode=b.getAttribute("data-m");st.buf="";render();panel();});});
     if(st.mode==="kb"){C.className="kbm";traitKb(C);}else if(st.mode==="ready")readyKb(C);else chips(C);return;}
-  if(st.phase==="count"){T.innerHTML='<span class="t">Сосчитай <span class="q">буквы</span> и <span class="q">звуки</span></span>';countPad(C);return;}
+  if(st.phase==="count"){T.innerHTML='<span class="t">Сосчитай <span class="q">буквы</span> и <span class="q">звуки</span> — нажимай на них по очереди</span>';countPad(C);return;}
 }
 /* stress */
 function pickStress(i){
-  if(i===A.stress){st.stress=i;good();setPhase(A.syl>1?"div":"syl");say("Верно! Ударение на «"+A.letters[i]+"».");}
-  else{bad();say("Произнеси слово, позови его голосом: «"+word+"!» — какой гласный тянется?","bad");}
+  if(i===A.stress){snap();st.stress=i;good();setPhase("div");say("Верно! Ударение на «"+A.letters[i]+"».");}
+  else{bad();st.wrongStress=i;render();say("Произнеси слово, позови его голосом: «"+word+"!» — какой гласный тянется? Перетащи чёрточку на другую гласную.","bad");
+    setTimeout(function(){if(st&&st.phase==="stress"){st.wrongStress=null;render();}},1200);}
 }
 function toggleGap(p){var k=st.div.indexOf(p);if(k>=0)st.div.splice(k,1);else st.div.push(p);st.badGap=null;tone([640]);render();}
 function divError(pos){
@@ -513,11 +758,11 @@ function divError(pos){
 }
 function checkDiv(){
   var e=divError(st.div);
-  if(!e){st.divDone=true;st.badGap=null;good();toast("Верно!");setPhase("syl");say("Верно! Слово разделено на слоги.");return;}
+  if(!e){snap();st.divDone=true;st.badGap=null;good();toast("Верно!");setPhase("syl");say("Верно! Слово разделено на слоги.");return;}
   bad();st.badGap=e.p;render();say(e.msg,"bad");
 }
 function pickSyl(n){
-  if(n===A.syl){st.syl=n;good();st.ci=0;st.entry=[];setPhase("sound");say("Верно! "+n+" "+plural(n)+".");}
+  if(n===A.syl){snap();st.syl=n;good();st.ci=0;st.entry=[];setPhase("sound");say("Верно! "+n+" "+plural(n)+".");}
   else{bad();say("Посчитай гласные буквы в слове — сколько гласных, столько и слогов.","bad");}
 }
 /* sound keyboard */
@@ -528,6 +773,7 @@ function soundKb(C){
   PAIRS.forEach(function(p){var g=document.createElement("div");g.className="pair";sbtn(p,"h",g);sbtn(p+"'","s",g);K.appendChild(g);});
   HARD1.forEach(function(p){sbtn(p,"h one",K);});SOFT1.forEach(function(p){sbtn(p,"s one",K);});
   VOWS.forEach(function(p){sbtn(p,"v",K);});
+  var lg=document.createElement("button");lg.className="sb ctl";lg.textContent="[:]";lg.title="долгий звук";lg.setAttribute("aria-label","Долгий звук");lg.addEventListener("click",function(){enter(":");});K.appendChild(lg);
   var no=document.createElement("button");no.className="sb ctl";no.textContent="нет звука";no.addEventListener("click",function(){enter("none");});K.appendChild(no);
   var bs=document.createElement("button");bs.className="sb ctl";bs.textContent="⌫";bs.setAttribute("aria-label","Стереть");bs.addEventListener("click",function(){st.entry.pop();render();});K.appendChild(bs);
   C.style.flexWrap="nowrap";C.style.alignItems="center";C.appendChild(K);
@@ -535,42 +781,56 @@ function soundKb(C){
   say("Набери звук и нажми «Проверить».");
 }
 function enter(t){
+  if(t===":"){var ln=st.entry.length,lt=st.entry[ln-1];
+    if(!ln||lt==="none"||lt.indexOf(":")>=0||VOWS.indexOf(lt)>=0){bad();say("Знак долготы [:] ставят после согласного звука: [с:].","bad");return;}
+    st.entry[ln-1]=lt+":";render();tone([600]);return;}
   if(t==="none")st.entry=["none"]; else{ if(st.entry[0]==="none")st.entry=[]; if(st.entry.length>=2)st.entry.shift(); st.entry.push(t);}
   render();tone([600]);
 }
 function checkSound(){
   var r=A.rows[st.ci],need=r.sounds.map(function(s){return s.t;}),e=st.entry;
+  function no(m){bad();say(m,"bad");flashBox();st.entry=[];setTimeout(render,700);}
   if(!e.length){bad();say("Сначала набери звук буквы «"+r.letter+"».","bad");return;}
-  if(e[0]==="none"){ if(!need.length){finishSound();} else {bad();say("У этой буквы есть звук. «Нет звука» — только для ь и ъ.","bad");flashBox();st.entry=[];setTimeout(render,700);} return; }
-  if(!need.length){bad();say("Буквы ь и ъ звука не обозначают — нажми «нет звука».","bad");flashBox();st.entry=[];setTimeout(render,700);return;}
+  if(e[0]==="none"){ if(!need.length)finishSound(); else no(noneHint(r)); return; }
+  if(!need.length){no(r.why==="sign"||!r.hint?"Буквы ь и ъ звука не обозначают — нажми «нет звука».":r.hint);return;}
   for(var k=0;k<Math.max(e.length,need.length);k++){
-    if(e[k]!==need[k]){var msg=(k>=e.length)?(r.iot?"Буква «"+r.letter+"» здесь даёт два звука — запиши оба.":"Звук записан не полностью."):(k>=need.length?"У буквы «"+r.letter+"» здесь один звук.":soundHint(r,k,e[k]));
-      bad();say(msg,"bad");flashBox();st.entry=[];setTimeout(render,700);return;}
+    var ek=e[k],nk=need[k],ok=ek===nk||(!!nk&&r.sounds[k].long&&ek===nk.replace(":",""));
+    if(!ok){no((k>=e.length)?(r.iot?"Буква «"+r.letter+"» здесь даёт два звука — запиши оба.":"Звук записан не полностью."):
+      (k>=need.length?"У буквы «"+r.letter+"» здесь один звук.":
+      (ek.indexOf(":")>=0&&nk.indexOf(":")<0&&ek.replace(":","")===nk?"Этот звук не долгий — знак долготы [:] здесь не нужен.":soundHint(r,k,ek))));return;}
   }
   finishSound();
 }
+function noneHint(r){
+  if(r.dbl)return "Две буквы «"+r.letter+r.letter+"» дают один звук — его пишем у первой буквы, а «нет звука» нажимаем у второй.";
+  if(r.changed==="fix"&&r.hint)return r.hint;
+  return "У этой буквы здесь есть звук — произнеси слово и послушай. «Нет звука» — для ь, ъ и для букв, которые не произносятся.";
+}
 function flashBox(){var b=document.querySelector('[data-box="'+st.ci+'"]');if(b){b.classList.remove("act");b.classList.add("bad");}}
 function soundHint(r,k,t){
-  var s=r.sounds[k],L=r.letter;
-  if(r.iot&&k===0&&s.t==="й'")return "Буква «"+L+"» стоит "+(A.letters.indexOf(L)===0&&st.ci===0?"в начале слова":"после гласной или после ь, ъ")+" — она даёт два звука. Первый звук — согласный.";
+  var s=r.sounds[k],L=r.letter,pv=A.letters[st.ci-1];
+  if(r.iot&&k===0&&s.t==="й'")return "Буква «"+L+"» стоит "+(st.ci===0?"в начале слова":PH.isV(pv)?"после гласной":"после «"+pv+"»")+" — она даёт два звука. Первый звук — согласный [й'].";
   if(s.kind==="v"){
     if(r.zhi)return "После ж, ш, ц буква и звучит как [ы].";
+    if(r.hint)return r.hint;
     if(r.reduced)return "Это безударный гласный. Произнеси слово и послушай, какой звук слышится.";
+    if("её".indexOf(L)>=0&&"жшц".indexOf(pv)>=0)return "После ж, ш, ц буква «"+L+"» даёт один гласный звук: "+(L==="е"?"[э]":"[о]")+".";
     if("еёюя".indexOf(L)>=0)return "Буква «"+L+"» после согласного даёт один гласный звук. Вспомни: е — [э], ё — [о], ю — [у], я — [а].";
     return "Послушай гласный звук ещё раз: какая буква его обозначает?";}
-  var base=t.replace("'","");
-  if(base===s.ch&&t!==s.t){
+  var base=t.replace("'","").replace(":","");
+  if(base===s.ch&&t.replace(":","")!==s.t.replace(":","")){
     if("жшц".indexOf(s.ch)>=0)return "Звуки [ж], [ш], [ц] — всегда твёрдые.";
     if("чщй".indexOf(s.ch)>=0)return "Звуки [ч'], [щ'], [й'] — всегда мягкие.";
     return s.soft?"Посмотри, какая буква стоит после согласного: е, ё, ю, я, и или ь делают его мягким.":"После этого согласного нет е, ё, ю, я, и или ь — он твёрдый.";}
+  if(r.hint&&!r.dbl)return r.hint;
   if(r.changed==="dev")return "Проверь: на конце слова или перед глухим согласным звонкий согласный звучит глухо.";
   if(r.changed==="voi")return "Проверь: перед звонким согласным глухой звучит звонко.";
   return "Произнеси слово медленно и послушай этот звук.";
 }
-function finishSound(){var i=st.ci;st.soundsDone[i]=true;st.entry=[];good();toast("Верно!");
+function finishSound(){snap();var i=st.ci;st.soundsDone[i]=true;st.entry=[];good();toast("Верно!");
   var r=A.rows[i];
-  if(!r.sounds.length){say("Верно! Буква «"+r.letter+"» звука не обозначает.");nextStep();return;}
-  say("Верно! ["+r.sounds.map(function(s){return s.t;}).join("")+"]");st.si=0;setPhase("trait");}
+  if(!r.sounds.length){say("Верно! "+(r.ok||"Буква «"+r.letter+"» звука не обозначает."));nextStep();return;}
+  say("Верно! ["+r.sounds.map(function(s){return s.t;}).join("")+"]"+(r.long?" — долгий звук.":""));st.si=0;setPhase("trait");}
 function nextStep(){
   for(var i=0;i<A.rows.length;i++){var j=(st.ci+1+i)%A.rows.length;if(!st.soundsDone[j]){st.ci=j;st.entry=[];setPhase("sound");return;}}
   setPhase("count");
@@ -585,7 +845,7 @@ function place(v,slotEl,chipEl,shown){
   var opts=PH.slotOptions(s)[k];
   if(opts.indexOf(v)<0){bad();say("Сейчас нужен признак: "+opts.join(" или ")+".","bad");shakeSlot();return;}
   if(v!==want[k][0]){bad();say(traitHint(s,k),"bad");shakeSlot();st.buf="";setTimeout(render,450);return;}
-  got.push(v);st.disp[st.ci][st.si].push(shown||"");st.buf="";good();say("Верно!");
+  snap();got=st.traits[st.ci][st.si];got.push(v);st.disp[st.ci][st.si].push(shown||"");st.buf="";good();say("Верно!");
   if(got.length===want.length){
     toast("Верно!");
     if(st.si<r.sounds.length-1){st.si++;setPhase("trait");say("Теперь признаки звука ["+r.sounds[st.si].t+"].");}
@@ -707,7 +967,7 @@ function confetti(){var cols=["#FFE14A","#F2477E","#1FD8A4","#A88BFF","#4FA3FF"]
 /* ---------- buttons ---------- */
 function toWord(keep){$("fin").classList.remove("on");$("askNew").classList.remove("on");$("s2").classList.remove("on");$("s1").classList.add("on");$("title").textContent="Запиши слово";$("newW").classList.remove("on");$("cnt").style.display="";
   st=null;A=null;
-  if(!keep){word="";stressIdx=-1;manual=false;}drawTiles();}
+  if(!keep){word="";stressIdx=-1;stressManual=false;}drawTiles();}
 $("again").addEventListener("click",function(){toWord(false);});
 $("newW").addEventListener("click",function(){ if(st&&st.phase!=="fin"&&(st.syl!=null||st.stress>=0))$("askNew").classList.add("on"); else toWord(false); });
 $("askYes").addEventListener("click",function(){toWord(false);});
@@ -720,6 +980,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(
 $("memoM").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
 $("snd").addEventListener("click",function(){sound=!sound;this.textContent=sound?"🔊 Звук вкл":"🔈 Звук выкл";this.setAttribute("aria-pressed",sound);});
 $("spk").addEventListener("click",function(){speak(word);});
+$("undoB").addEventListener("click",undo);
 $("full").addEventListener("click",function(){try{if(document.fullscreenElement)document.exitFullscreen();else{var q=document.documentElement.requestFullscreen();if(q&&q.catch)q.catch(function(){});}}catch(e){}});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&$("s2").classList.contains("on")){$("newW").click();return;}
@@ -734,7 +995,7 @@ document.addEventListener("keydown",function(e){
 var stage=$("stage");
 function fit(){var s=Math.min(window.innerWidth/1600,window.innerHeight/900);stage.style.transform="translate(-50%,-50%) scale("+s+")";}
 window.addEventListener("resize",fit);fit();drawTiles();$("cntN").textContent=doneCount;
-window.__dbg={get A(){return A;},get st(){return st;},type:function(w,s){word=w;stressIdx=s;manual=s>=0;drawTiles();},start:startParse,stress:pickStress,syl:pickSyl,enter:enter,place:place,tkey:tkey,gap:toggleGap,checkDiv:checkDiv,divError:function(p){return divError(p);},newWord:function(){$("newW").click();},yes:function(){$("askYes").click();},typeK:typeK,checkSound:checkSound,fly:function(v){var r=READY.filter(function(x){return x[0]===v;})[0];var b=[].slice.call(document.querySelectorAll(".rk")).filter(function(x){return x.getAttribute("aria-label")===v;})[0];fly(b,r[0],r[1]);},cnt:cnt,check:checkCounts};
+window.__dbg={get A(){return A;},get st(){return st;},type:function(w,s){word=w;stressIdx=s;drawTiles();},start:startParse,stress:pickStress,syl:pickSyl,enter:enter,place:place,tkey:tkey,undo:undo,gap:toggleGap,checkDiv:checkDiv,divError:function(p){return divError(p);},newWord:function(){$("newW").click();},yes:function(){$("askYes").click();},typeK:typeK,checkSound:checkSound,fly:function(v){var r=READY.filter(function(x){return x[0]===v;})[0];var b=[].slice.call(document.querySelectorAll(".rk")).filter(function(x){return x.getAttribute("aria-label")===v;})[0];fly(b,r[0],r[1]);},cnt:cnt,check:checkCounts};
 })();
 </script>
 </body>

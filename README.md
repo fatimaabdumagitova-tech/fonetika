@@ -4,3 +4,5 @@
 ударение, слоги, звуки столбиком, характеристика звуков, подсчёт букв и звуков.
 
 **Открыть:** https://fatimaabdumagitova-tech.github.io/fonetika/
+
+**Telegram-канал:** https://t.me/dlya_nachalnih_klassov

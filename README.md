@@ -5,4 +5,4 @@
 
 **Открыть:** https://fatimaabdumagitova-tech.github.io/fonetika/
 
-**Telegram-канал:** https://t.me/dlya_nachalnih_klassov
+**Сайт «Умная учёба»:** https://umnaya-uchoba.rork.app
